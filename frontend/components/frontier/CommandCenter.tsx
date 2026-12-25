@@ -1,19 +1,20 @@
 "use client";
 
-import { Check, CheckCheck, ChevronDown, Flag, Link2, Search, Smartphone, Undo2 } from "lucide-react";
+import { Check, CheckCheck, ChevronDown, Flag, Link2, RotateCcw, Search, Smartphone, Undo2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AccessMap } from "@/components/frontier/AccessMap";
 import { TopBar } from "@/components/frontier/TopBar";
 import { useExercise } from "@/hooks/useExercise";
 import { API_BASE } from "@/lib/api";
-import { ACCESS, FLAG, countStatuses, nextStep, previewStatuses, whyItMatters, type Access, type Assessment, type Counts, type ExerciseState, type Preview, type Road, type RoadReport } from "@/lib/exercise";
+import { ACCESS, FLAG, countStatuses, createExercise, nextStep, previewStatuses, whyItMatters, type Access, type Assessment, type Counts, type ExerciseState, type Preview, type Road, type RoadReport } from "@/lib/exercise";
 
 const ORDER: Access[] = ["reachable", "uncertain", "cut_off"];
 type Side = "reports" | "phone" | "log";
 
 export function CommandCenter() {
   const { state, error, busy, live, act, retry } = useExercise();
+  const [restarting, setRestarting] = useState(false);
   const [roadId, setRoadId] = useState<string | null>(null);
   const [preview, setPreview] = useState<Preview>("now");
   const [home, setHome] = useState<string | null>(null);
@@ -36,6 +37,11 @@ export function CommandCenter() {
   const name = (id: string) => state.roads.find((r) => r.id === id)?.name ?? id;
   const select = (id: string | null) => { setHome(null); setPreview("now"); setRoadId(id); };
   const step = nextStep(state);
+  const restart = async () => {
+    if (!state.finished && state.checks_used && !window.confirm("Start over with a new exercise? This one stays open at its own link.")) return;
+    setRestarting(true);
+    try { window.location.assign(`/command?x=${(await createExercise(state.hazard.id)).id}`); } catch { setRestarting(false); }
+  };
   const done = state.checks_used >= state.budget || state.finished;
 
   return (
@@ -46,6 +52,7 @@ export function CommandCenter() {
         <span className="fx-checks" aria-label={`${state.budget - state.checks_used} of ${state.budget} field checks left`}>
           {Array.from({ length: state.budget }, (_, i) => <i key={i} className={i < state.checks_used ? "used" : ""} />)}<b>{state.budget - state.checks_used}</b> field checks left
         </span>
+        <button type="button" className="fx-btn" disabled={restarting} onClick={() => void restart()}><RotateCcw size={15} aria-hidden />{restarting ? "Starting…" : "Restart"}</button>
         {state.finished ? <Link className="fx-btn is-main" href={`/after-action?x=${state.id}`}>Open report</Link>
           : done && !pending ? <button type="button" className="fx-btn is-main" disabled={busy} onClick={() => void act("/finish")}>End exercise</button>
           : <button type="button" className="fx-btn" disabled={busy || !!pending} onClick={() => { if (window.confirm("End the exercise now? Unused field checks are lost.")) void act("/finish"); }}>End early</button>}

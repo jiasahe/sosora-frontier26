@@ -15,6 +15,8 @@
 .fx-btn.is-main, .fx a.fx-btn.is-main { background: var(--accent); border-color: var(--accent); color: var(--on); }
 .fx-btn.is-main:hover:not(:disabled) { background: #6beadd; }
 .fx-btn:disabled { opacity: 0.45; }
+.fx-second { margin-left: 12px; }
+.fx-wake { max-width: 52ch; margin-top: 14px; color: var(--muted); font-size: 14.5px; }
 .fx-btn.is-small { min-height: 34px; padding: 0 12px; font-size: 13px; }
 .fx-btn.is-big { min-height: 54px; padding: 0 24px; font-size: 17px; }
 .fx-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -317,6 +319,8 @@ html:has(.cm), body:has(.cm) { background: #f5f7f6; }
 .cm-actions .is-road svg { grid-row: 1 / 3; align-self: center; margin: 0; }
 .cm button:disabled { opacity: 0.5; }
 .cm-reports, .cm-practice { margin-top: 30px; }
+.cm-other { margin-top: 26px; font-size: 16px; }
+.cm-other a { display: inline-block; padding: 6px 0; font-weight: 600; }
 .cm h2 { font-size: 20px; margin-bottom: 8px; }
 .cm-empty, .cm-practice > p { color: var(--muted); font-size: 16px; }
 .cm-reports li { display: flex; gap: 13px; padding: 14px 0; border-top: 1px solid var(--line); }
@@ -371,3 +375,5 @@ fieldset .cm-hint { margin-top: 8px; }
   .fx-decisions li, tr { break-inside: avoid; }
   html, body { height: auto; background: #fff; }
 }
+
+@media (max-width: 560px) { .fx-hero .fx-btn.is-big { width: 100%; margin: 12px 0 0; } }

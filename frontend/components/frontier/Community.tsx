@@ -70,6 +70,7 @@ export function Community() {
                   </button>
                 </div>
                 <Reports t={t} lang={lang} info={c.info} items={c.items} sending={c.sending} connected={c.connected} stored={c.stored} onRetry={() => void c.sync()} />
+                <p className="cm-other"><b>{t.otherSide}</b> <a href={`/command?x=${c.code}`} target="_blank" rel="noreferrer">{t.openCommand}</a></p>
                 <Practice key={c.code} code={c.code} t={t} lang={lang} info={c.info} items={c.items} offline={c.practiceOffline} setOffline={c.setPracticeOffline} />
               </>
             )}

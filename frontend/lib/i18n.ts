@@ -25,6 +25,7 @@ const en = {
   practiceOffline: "Signal is off for practice", restore: "Restore", correct: "Yes.", wrong: "Not quite.",
   ended: "This exercise has ended. New reports will not be accepted.", notFound: "Exercise code not found.", join: "Join", code: "Exercise code",
   codeNote: "Ask the coordinator for the six-character code.", loading: "Opening the exercise…", noServer: "Command cannot be reached. You can still save reports.",
+  otherSide: "Curious what the coordinator sees?", openCommand: "Open Command for this exercise",
   chooseHome: "Choose an exercise household", required: "Choose one to continue.",
 };
 const es: typeof en = {
@@ -52,6 +53,7 @@ const es: typeof en = {
   practiceOffline: "La señal está apagada para practicar", restore: "Restaurar", correct: "Correcto.", wrong: "No exactamente.",
   ended: "Este ejercicio terminó. No se aceptarán reportes nuevos.", notFound: "No se encontró ese código.", join: "Entrar", code: "Código del ejercicio",
   codeNote: "Pida al coordinador el código de seis caracteres.", loading: "Abriendo el ejercicio…", noServer: "No se puede contactar al centro de mando. Aún puede guardar reportes.",
+  otherSide: "¿Quiere ver lo que ve el coordinador?", openCommand: "Abrir el centro de mando de este ejercicio",
   chooseHome: "Elija un hogar del ejercicio", required: "Elija una opción para continuar.",
 };
 export const COPY: Record<Lang, typeof en> = { en, es };
