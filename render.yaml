@@ -18,3 +18,21 @@ services:
         value: "true"
       - key: APP_CORS_ORIGINS
         value: https://sosora-frontier-web.onrender.com,https://sosora-frontier26.vercel.app   # the site's address
+
+  - type: web
+    name: sosora-frontier-web
+    runtime: node
+    plan: free
+    region: virginia
+    branch: frontier26
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_APP_API_URL
+        value: https://sosora-frontier-api.onrender.com
+      - key: NEXT_PUBLIC_HOSTED_DEMO
+        value: "true"
