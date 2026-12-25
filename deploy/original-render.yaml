@@ -1,12 +1,11 @@
-# FRONTIER//26 build. Separate service name and branch: it never touches sosora-command-demo.
-# In Render, choose "New Blueprint" and set the blueprint path to deploy/frontier/render.yaml.
+# Public cached replay only. Free CPU; no model service or secrets.
 services:
   - type: web
-    name: sosora-frontier-api
+    name: sosora-command-demo
     runtime: docker
     plan: free
     region: virginia
-    branch: frontier26
+    branch: integration
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     autoDeployTrigger: off
@@ -18,4 +17,4 @@ services:
       - key: HOSTED_DEMO
         value: "true"
       - key: APP_CORS_ORIGINS
-        sync: false          # paste the exact frontend origin, for example https://your-project.vercel.app
+        value: https://sosora-command-demo.vercel.app,https://sosora-command-demo-peanutz28s-projects.vercel.app

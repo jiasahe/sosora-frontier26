@@ -2,17 +2,19 @@
 
 This uses new services. It does not touch `sosora-command-demo` or the shared repository. **Nothing has been deployed yet.**
 
-1. **Push `frontier26` to a repository you own**, not the shared `origin`.
-2. **API, on Render.** Choose New → Blueprint and set the path to `deploy/frontier/render.yaml`. It creates `sosora-frontier-api` on the free plan. No secrets are needed.
-3. **Site, on Vercel.** Create a new project with root directory `frontend` and set:
+1. **API, on Render.** Open [render.com/deploy](https://render.com/deploy?repo=https://github.com/jiasahe/sosora-frontier26) and choose Apply. It reads [`render.yaml`](../../render.yaml) and creates `sosora-frontier-api` on the free plan. No secrets are needed.
+2. **Site, on Vercel.** [Import the repository](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fjiasahe%2Fsosora-frontier26&root-directory=frontend&project-name=sosora-frontier26) with root directory `frontend`, project name `sosora-frontier26` and:
 
    ```text
-   NEXT_PUBLIC_APP_API_URL=https://<your-render-service>.onrender.com
+   NEXT_PUBLIC_APP_API_URL=https://sosora-frontier-api.onrender.com
    NEXT_PUBLIC_HOSTED_DEMO=true
    ```
 
-4. **Connect them.** In Render, set `APP_CORS_ORIGINS` to the exact Vercel address, then redeploy.
-5. **Check it.**
+3. **If either address comes out different,** update `APP_CORS_ORIGINS` in Render or `NEXT_PUBLIC_APP_API_URL` in Vercel, then redeploy.
+
+The October project's own Render settings are kept in [`deploy/original-render.yaml`](../../deploy/original-render.yaml).
+
+4. **Check it.**
 
    ```bash
    backend/.venv/bin/python scripts/frontier/smoke.py --base https://<api> --origin https://<site>

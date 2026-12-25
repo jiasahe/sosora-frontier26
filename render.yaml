@@ -1,11 +1,11 @@
-# Public cached replay only. Free CPU; no model service or secrets.
+# FRONTIER//26 build. Separate service name and branch: it never touches sosora-command-demo.
 services:
   - type: web
-    name: sosora-command-demo
+    name: sosora-frontier-api
     runtime: docker
     plan: free
     region: virginia
-    branch: integration
+    branch: frontier26
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     autoDeployTrigger: off
@@ -17,4 +17,4 @@ services:
       - key: HOSTED_DEMO
         value: "true"
       - key: APP_CORS_ORIGINS
-        value: https://sosora-command-demo.vercel.app,https://sosora-command-demo-peanutz28s-projects.vercel.app
+        value: https://sosora-frontier26.vercel.app   # change this if the site has another address
