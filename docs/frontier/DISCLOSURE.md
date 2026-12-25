@@ -2,7 +2,7 @@
 
 ## Before FRONTIER (17–26 October 2026)
 
-SOSora was built at a hackathon on 17–18 October 2026 and prepared for the Congressional App Challenge on 26 October. The git history shows three accounts: `peanutz28`, `jiasahe` and `ksaheta`. That work includes:
+SOSora was built at a hackathon on 17–18 October 2026 and prepared for the Congressional App Challenge on 26 October. It is credited to Jia Saheta and Ria Saheta. The git history shows three accounts: `peanutz28`, `jiasahe` and `ksaheta`. That work includes:
 
 - the road graph and routing engine (OpenStreetMap, Swannanoa, North Carolina)
 - the radio desk: radio reports parsed by a tool-calling AI model, checked by code
@@ -26,6 +26,7 @@ SOSora was built at a hackathon on 17–18 October 2026 and prepared for the Con
 ## AI assistance
 
 - **Building:** the FRONTIER additions, including code, tests, interface text and these documents, were written with Claude Code (Anthropic), directed by the entrant. The October work also used AI coding tools; see the original documents in `docs/`.
+- **Demo video:** Claude Code recorded the screens, edited the video and drafted the voiceover script. The narration is the entrant's own. The opening news clip, the phone-in-hand clip and the Beacon photo come from the October video. The news clip is a dramatization and is labelled that way.
 - **In the product:** the FRONTIER exercise makes no AI model calls. Its rankings are calculated from the graph. The original radio desk uses an AI model to parse radio text. In the demo it replays **cached** model output and labels it so.
 - **Translation:** the Spanish text has not been reviewed by a fluent speaker as part of this work.
 

@@ -2,6 +2,16 @@
 
 **Name:** SOSora
 **Tagline:** In a disaster, find the unknown that matters most.
+**Track:** SHIP
+**Website:** https://sosora-frontier26.vercel.app
+**Code:** https://github.com/jiasahe/sosora-frontier26
+**Video:** _add your link_
+
+**Short description:** After a disaster, reports conflict and there are never enough people to check them all. SOSora works out which unconfirmed road would tell you the most about who can still be reached, and never tells a waiting resident that "saved" means "help is coming."
+
+## The problem
+
+After a flood, one person says a bridge is out and another says it is clear. Coordinators have more uncertain roads than people to check them. Checking the most-reported road first feels sensible, but it can waste a trip. Meanwhile, residents without signal cannot tell whether anyone received their request.
 
 ## Inspiration
 
@@ -18,6 +28,18 @@ SOSora is an all-hazards exercise platform with three connected parts.
 A person approves every finding before it counts. Each exercise ends with an after-action report. Our native iPhone app feeds the same exercise.
 
 In the opening exercise, the most-reported bridge affects 0 households. The top-ranked one decides access for 8.
+
+## Who it could help
+
+It is built for emergency volunteers, small county teams and schools that run preparedness drills. They can practise choosing under pressure, see what each choice would have changed, and leave with a list of bridges that need a backup plan. It runs in a browser, so there is nothing to install.
+
+It is an exercise tool today. It has not been used in a real emergency.
+
+## What is AI, what is math, and what a person decides
+
+- **AI:** in the original radio desk, a language model turns radio speech into a structured report. The public demo replays saved model responses and labels them as saved.
+- **Math:** the priority ranking is calculated from the road map. It makes no AI calls.
+- **People:** a person approves or holds every finding.
 
 ## How we built it
 
@@ -51,20 +73,45 @@ Review with emergency managers and fluent Spanish speakers, correlated damage, u
 
 ## Built with
 
-Python, FastAPI, NetworkX, SQLite, TypeScript, Next.js, React, MapLibre, SwiftUI, OpenStreetMap
+`python` `fastapi` `networkx` `sqlite` `websockets` `typescript` `next.js` `react` `maplibre` `swift` `swiftui` `openstreetmap` `nemotron` `faster-whisper` `raspberry-pi` `render` `vercel` `claude-code`
 
-## Disclosure
+Nemotron, faster-whisper and the Raspberry Pi belong to the original October project.
 
-SOSora began as an October 2026 hackathon project. The engine, Community, Command, exercise, benchmark and after-action report are new for FRONTIER//26. They were built with AI assistance from Claude Code. The exercise itself makes no AI model calls. The original radio desk uses an AI model and replays labelled, cached output in the demo. Details: `docs/frontier/DISCLOSURE.md`.
+## Tools, data and AI we used
+
+| What | Used for |
+|---|---|
+| OpenStreetMap (© contributors, retrieved 17 October 2026) | Road map |
+| OpenFreeMap / MapLibre | Map display |
+| NetworkX | Road graph |
+| NVIDIA Nemotron, NeMo Gym, vLLM | Original radio desk and its model tests |
+| faster-whisper | Original speech-to-text |
+| Claude Code (Anthropic) | Helped write the FRONTIER//26 code, tests, documents and video edit |
+
+## What is new, and what already existed
+
+**October 2026, before this challenge:** road graph and routing, AI radio desk, evidence rules, native iPhone app, Raspberry Pi beacon, and the first public demo.
+
+**New for FRONTIER//26:** the Intelligence Priority Engine, Command, Community (offline, English and Spanish), the shared exercise that links them to the iPhone app, five more incident types, the benchmark, and the after-action report.
+
+Full list: [`DISCLOSURE.md`](DISCLOSURE.md).
+
+## Team
+
+- **Jia Saheta:** _confirm your role, for example: project lead, product and engineering for FRONTIER//26_
+- **Ria Saheta:** co-creator of the original October 2026 SOSora. _Confirm whether Ria is also entering FRONTIER//26, and their role._
+
+## Limits
+
+Everything in the exercise is simulated except the road map. SOSora does not contact 911, dispatch anyone, confirm that a road is safe, guarantee delivery, or predict hazards.
 
 ---
 
 ## Before you submit
 
-- [ ] Read the event rules on work that existed before the event, team size and video length. We could not find them online.
-- [ ] Check whether the AI track requires a live AI model. The new exercise does not call one.
-- [ ] Confirm how each collaborator wants to be named, and that everyone agrees to this entry.
-- [ ] Ask a fluent Spanish speaker to check `frontend/lib/i18n.ts`.
-- [ ] Add the live link, repository link and video.
+- [ ] Add the video link above.
+- [ ] Confirm the names and roles under Team.
+- [ ] If anyone on the team is under 18, get a parent or guardian's permission. The rules require it.
+- [ ] Ask a fluent Spanish speaker to check `frontend/lib/i18n.ts` when you can.
 
-**Suggested images:** `01-start`, `03-what-if-blocked`, `07-ranking-changed`, `05-community-saved-offline`, `ios-3-acknowledged`, `12-evaluation`
+**Images to upload, in order:** see `submission/screenshots/`.

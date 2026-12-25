@@ -47,3 +47,6 @@ frontend/.next-filming/
 
 # SQLite rollback/WAL sidecars
 backend/data/*.db-*
+
+# Large video files are uploaded to a video host, not Git
+/submission/*.mp4
