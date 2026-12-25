@@ -1,0 +1,102 @@
+{
+  "run_at_utc": "2026-12-25T02:38:23+00:00",
+  "base": "http://127.0.0.1:7861",
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "original health endpoint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CORS allows the site",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "exercise opens with every road unresolved",
+      "passed": true,
+      "detail": "9 roads"
+    },
+    {
+      "check": "hidden road states are not sent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "resident report is received",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "live update is pushed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "resending does not duplicate it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "phone number removed from the note",
+      "passed": true,
+      "detail": "Smoke test, call [removed]"
+    },
+    {
+      "check": "status stays received until a person acknowledges",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "acknowledgement returns to the resident",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "exercise finishes within its budget",
+      "passed": true,
+      "detail": "{'reachable': 5, 'uncertain': 19, 'cut_off': 0} -> {'reachable': 18, 'uncertain': 3, 'cut_off': 3}"
+    },
+    {
+      "check": "after-action compares every strategy",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "after-action text downloads",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "published benchmark is served",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "original radio desk state still works",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "slowest_seconds": {
+    "GET /health": 0.113,
+    "POST /api/exercise": 0.045,
+    "POST /api/community/{code}/reports": 0.35,
+    "GET /api/exercise/{code}": 0.085,
+    "POST /api/exercise/{code}/reports/R018/acknowledge": 0.101,
+    "POST /api/community/{code}/mine": 0.003,
+    "POST /api/exercise/{code}/checks": 0.128,
+    "POST /api/exercise/{code}/assessments/A01": 0.139,
+    "POST /api/exercise/{code}/assessments/A02": 0.056,
+    "POST /api/exercise/{code}/assessments/A03": 0.034,
+    "POST /api/exercise/{code}/assessments/A04": 0.02,
+    "POST /api/exercise/{code}/assessments/A05": 0.016,
+    "POST /api/exercise/{code}/finish": 0.013,
+    "GET /api/exercise/{code}/after-action": 0.067,
+    "GET /api/exercise/{code}/after-action.md": 0.106,
+    "GET /api/evaluation": 0.014,
+    "GET /api/state": 0.094
+  }
+}

@@ -1,0 +1,34 @@
+✔ A acknowledges once when idle, ignores typing, modifiers, repeats and busy agents (30.537083ms)
+✔ broken route ends at the matching physical closure and retains the base side (0.576625ms)
+✔ isolation hull includes only verified unreachable coordinates with a 400 m buffer (4.814459ms)
+✔ shared route sections draw once without losing individual SOS branches (0.091625ms)
+✔ a saved report is never shown as received until Command returns an id (0.983458ms)
+✔ retries keep the same id and report how long the device held them (0.099542ms)
+✔ acknowledged is not resolved (0.075375ms)
+✔ damaged local storage cannot crash the page or invent reports (0.068541ms)
+✔ map preview uses engine weights and three honest categories (0.110333ms)
+✔ explanations state redundancy, nesting and irrelevance (0.186792ms)
+✔ next step always follows the exercise state (0.0845ms)
+✔ every resident phrase exists in English and Spanish (3.968084ms)
+✔ hosted banner is absent for local defaults and an explicit false flag (1.742875ms)
+✔ hosted flag shows the exact disclosure (1.064125ms)
+✔ hosted trace cannot display a model identity or latency (0.097334ms)
+✔ socket and persisted events merge without duplicate tool rows (8.510292ms)
+✔ ambiguous bridges are deduped across directions and retain real centroids (0.228208ms)
+✔ latest assessment and trace summaries use structured fields, not guessed prose (0.14175ms)
+✔ blocked roads count physical segments, not their forward/backward directions (0.059459ms)
+✔ successful sign-off is teal; only ambiguity and contested roads are yellow (0.1515ms)
+✔ all three counters advance on reachability result before the final state arrives (0.232125ms)
+✔ trace badge uses only backend provenance and never invents latency (0.252667ms)
+✔ external seed drops prior take counts and tool history while normal snapshots retain streamed events (0.088ms)
+✔ bridge closure changes only the five disconnected incidents; reset clears it (47.137583ms)
+✔ missing access and map snap failures are unknown, including synthetic queue items (7.634584ms)
+✔ route status is a fallback only when the backend boolean is absent (1.510833ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 268.581167

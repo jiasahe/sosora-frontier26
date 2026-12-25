@@ -25,6 +25,24 @@ The dashboard talks only to the FastAPI app. The FastAPI app is the only process
 
 Route results use graph length in meters. They are not travel times. `status` is `ok`, `unreachable`, or `snap_failed`. An unreachable result has an empty geometry. The service does not invent a path.
 
+## FRONTIER exercise
+
+None of these call a model service. `{code}` is a six-character exercise code.
+
+- `GET /api/hazards` · `GET /api/evaluation`
+- `POST /api/exercise` with `{ "hazard": "flood", "seed": 26 }` · `GET /api/exercise/{code}`
+- `POST /api/exercise/{code}/checks` with `{ "road_id" }`
+- `POST /api/exercise/{code}/assessments/{id}` with `{ "decision": "approve" | "hold" }`
+- `POST /api/exercise/{code}/reports/{id}/acknowledge` · `POST /api/exercise/{code}/finish` · `POST /api/exercise/{code}/native`
+- `GET /api/exercise/{code}/route/{household}` · `GET /api/exercise/{code}/roads/{id}/routes?state=now|open|blocked`
+- `GET /api/exercise/{code}/after-action` · `GET /api/exercise/{code}/after-action.md`
+- `GET /api/community/{code}` · `POST /api/community/{code}/reports` · `POST /api/community/{code}/mine`
+- `WS /ws/exercise/{code}`
+
+Community reports are idempotent on `client_id`. A report is received only when the response gives it an `id`.
+
+The native app's endpoints keep their shapes. `GET /api/mobile/state` returns a phone's request under the ID that phone created, and `PATCH /api/incidents/{id}` accepts either ID.
+
 ## Model service
 
 Expected on `ML_SERVICE_BASE_URL` (default `http://127.0.0.1:8002`).

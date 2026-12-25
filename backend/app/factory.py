@@ -85,6 +85,8 @@ def create_app(graph, anchors: dict, db_path: str) -> FastAPI:
     app.include_router(radio_router)
     from app.mobile_api import router as mobile_router
     app.include_router(mobile_router)
+    from app.frontier.api import router as frontier_router
+    app.include_router(frontier_router)
 
     @app.get("/health")
     def health():
@@ -146,7 +148,10 @@ def create_app(graph, anchors: dict, db_path: str) -> FastAPI:
             )
         state_out = engine.public_state()
         await hub.broadcast({"type": "state", "state": state_out})
-        from app.mobile_api import incident_dto
+        from app.mobile_api import from_phone, incident_dto
+        if from_phone(result["incident"]):
+            from app.frontier.api import mirror_native_sos
+            await mirror_native_sos(app, result["incident"])
         return {**incident_dto(result["incident"]), "incident": result["incident"], "duplicate": result["duplicate"], "state": state_out}
 
     @app.get("/api/roads")

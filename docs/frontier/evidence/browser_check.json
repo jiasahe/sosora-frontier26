@@ -1,0 +1,88 @@
+{
+  "run_at_utc": "2026-12-25T02:41:10.815Z",
+  "site": "http://localhost:3000",
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "Command opens with a map, 24 households and 9 roads",
+      "passed": true,
+      "detail": "5EGX5F"
+    },
+    {
+      "check": "blocked preview shows households losing every route",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Community reopens with the network cut",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "offline report says Command does not have it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Command has not received it",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "reconnecting delivers it without another tap",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "it appears in Command live and becomes an open question",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "a finding waits for a person",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "approval recalculates the ranking and delayed reports arrive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "resident sees seen-but-unresolved after acknowledgement",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "after-action compares strategies",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "evaluation shows failures",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no page scrolls sideways at 375, 768 or 1024 px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every control has an accessible name",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "the original radio desk still opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no uncaught page errors",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

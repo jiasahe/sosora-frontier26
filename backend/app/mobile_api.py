@@ -1,4 +1,5 @@
 """iOS wire adapters; Command state and routing contracts stay intact."""
+import re
 from datetime import datetime, timezone
 from typing import Literal
 from uuid import uuid4
@@ -18,6 +19,21 @@ def incident_dto(incident):
             "priority": incident["urgency"], "status": incident.get("status", "Received")}
 
 
+def from_phone(incident):
+    """The iOS app names its own requests SOS-XXXXXXXX (8 hex characters)."""
+    return re.fullmatch(r"SOS-[0-9A-Fa-f]{8}", incident["client_id"]) is not None
+
+
+def phone_dto(incident):
+    """The iOS app matches status updates by the id it created, so return that id to it.
+
+    With Command's own id (SOS-001) the phone never saw its request acknowledged and
+    imported a second copy of it instead.
+    """
+    dto = incident_dto(incident)
+    return {**dto, "id": incident["client_id"]} if from_phone(incident) else dto
+
+
 @router.get("/api/health")
 def health():
     return {"ok": True, "mode": "demo" if demo_mode() else "live", "database": "sqlite"}
@@ -26,7 +42,7 @@ def health():
 @router.get("/api/mobile/state")
 def state(request: Request):
     engine = request.app.state.engine
-    return {"stage": engine.step, "incidents": [incident_dto(i) for i in engine.incidents]}
+    return {"stage": engine.step, "incidents": [phone_dto(i) for i in engine.incidents]}
 
 
 @router.get("/api/road-segments")
@@ -47,7 +63,7 @@ class StatusIn(BaseModel):
 @router.patch("/api/incidents/{incident_id}")
 async def update_status(incident_id: str, body: StatusIn, request: Request):
     engine = request.app.state.engine
-    incident = next((i for i in engine.incidents if i["id"] == incident_id), None)
+    incident = next((i for i in engine.incidents if incident_id in (i["id"], i["client_id"])), None)
     if incident is None:
         raise HTTPException(404, "Unknown incident")
     incident["status"] = body.status
@@ -83,6 +99,8 @@ async def road_report(body: RoadReportIn, request: Request):
               "near_lat": sum(p[1] for p in points) / len(points)}
     await _event(request, "radio_received", {"radio_id": radio_id, "source_type": "responder_radio", "message": message})
     outcome = await run_report(request, report)
+    from app.frontier.api import mirror_native_road
+    await mirror_native_road(request.app, radio_id, body.segment_id, body.condition, body.evidence)
     command_state = request.app.state.engine.public_state()
     await request.app.state.hub.broadcast({"type": "state", "state": command_state})
     return {"radio_id": radio_id, **outcome, "state": command_state}

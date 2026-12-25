@@ -1,5 +1,4 @@
-import { AppShell } from "@/components/shell/AppShell";
+import { Start } from "@/components/frontier/Start";
+import "./frontier.css";
 
-export default function Page() {
-  return <AppShell />;
-}
+export default function Page() { return <Start />; }
