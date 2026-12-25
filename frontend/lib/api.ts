@@ -1,9 +1,10 @@
 import type { AppState, CalculatedRoute, FeatureCollection } from "@/lib/types";
 
 export const API_BASE = process.env.NEXT_PUBLIC_APP_API_URL ?? "http://127.0.0.1:8000";
+const REQUEST_BASE = process.env.NEXT_PUBLIC_API_PROXY === "true" ? "" : API_BASE;
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(`${REQUEST_BASE}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",

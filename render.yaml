@@ -17,4 +17,4 @@ services:
       - key: HOSTED_DEMO
         value: "true"
       - key: APP_CORS_ORIGINS
-        value: https://sosora-frontier26.onrender.com,https://sosora-frontier26.vercel.app   # the site's address
+        value: https://sosora-frontier-web.onrender.com,https://sosora-frontier26.vercel.app   # the site's address

@@ -1,0 +1,9 @@
+{
+  "name": "sosora-frontier",
+  "private": true,
+  "description": "Lets a host build the site from the repository root. The site itself is in frontend/.",
+  "scripts": {
+    "build": "cd frontend && npm ci && npm run build",
+    "start": "cd frontend && npm run start"
+  }
+}
