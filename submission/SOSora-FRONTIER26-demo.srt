@@ -1,249 +1,235 @@
 1
-00:00:00,400 --> 00:00:06,300
-It's the middle of a flood. The phones
-won't stop, and nobody's story matches.
+00:00:00,300 --> 00:00:07,100
+A flood has hit, and the reports don't
+agree. Is the bridge out, or is it clear?
 
 2
-00:00:06,800 --> 00:00:09,223
-One person says the bridge is out.
+00:00:07,300 --> 00:00:11,200
+Nine roads are uncertain.
+Responders can only check four.
 
 3
-00:00:09,223 --> 00:00:12,929
-Another says it's clear.
-Someone else couldn't tell.
+00:00:11,200 --> 00:00:13,732
+So which one should they check first?
 
 4
-00:00:13,300 --> 00:00:15,559
-You've got nine uncertain roads,
+00:00:14,300 --> 00:00:16,853
+That's what SOSora helps them decide.
 
 5
-00:00:15,559 --> 00:00:19,229
-and only enough people to
-check four. So which four?
+00:00:18,900 --> 00:00:24,432
+Most people would pick this first
+bridge, because it has the most reports.
 
 6
-00:00:19,800 --> 00:00:22,779
-That's what we built SOSora to answer.
+00:00:25,700 --> 00:00:31,232
+But no household depends on it. The
+second bridge decides access for eight.
 
 7
-00:00:24,500 --> 00:00:29,061
-Look at these two bridges. The
-first has the most reports,
+00:00:32,200 --> 00:00:35,179
+We built this iPhone app in October.
 
 8
-00:00:29,061 --> 00:00:31,655
-so you'd probably check that one.
+00:00:36,500 --> 00:00:41,801
+For this challenge, we connected it
+to a new dashboard called Command.
 
 9
-00:00:32,000 --> 00:00:35,762
-But it doesn't change whether
-anyone can be reached.
+00:00:41,801 --> 00:00:45,360
+With no signal, the request
+waits on the phone.
 
 10
-00:00:35,762 --> 00:00:39,162
-The second one decides
-it for eight households.
+00:00:46,200 --> 00:00:48,753
+Once it reconnects, Command receives it.
 
 11
-00:00:39,700 --> 00:00:43,530
-This is the iPhone app
-from our original project.
+00:00:49,100 --> 00:00:51,228
+Someone in Command acknowledges it.
 
 12
-00:00:44,000 --> 00:00:48,876
-Now it talks to our new command
-center. There's no signal here,
+00:00:53,900 --> 00:00:56,879
+And now the resident can see that.
 
 13
-00:00:48,876 --> 00:00:52,823
-so the request stays on the
-phone, waiting to sync.
+00:00:57,700 --> 00:01:03,600
+For anyone without the app, we made a
+new website, in English and Spanish.
 
 14
-00:00:53,300 --> 00:00:56,704
-The connection comes back,
-and Command gets it.
+00:01:03,900 --> 00:01:09,006
+I'll switch off the signal, then
+report that this bridge is blocked.
 
 15
-00:00:58,500 --> 00:01:04,032
-A person acknowledges it, and the
-phone shows that somebody has seen it.
+00:01:13,400 --> 00:01:18,081
+It says, saved on this phone.
+Command doesn't have it yet.
 
 16
-00:01:05,200 --> 00:01:11,200
-Not everyone will install an app, so we
-added a page that opens in a browser.
+00:01:18,800 --> 00:01:23,700
+When I reconnect, the report arrives,
+and that bridge joins the list.
 
 17
-00:01:11,500 --> 00:01:15,755
-I'll turn off the signal and
-report a blocked bridge.
+00:01:24,000 --> 00:01:28,255
+Someone has seen it, but the
+road still isn't confirmed.
 
 18
-00:01:20,800 --> 00:01:26,000
-Saved on this phone. Command doesn't
-have it yet, and the page says so.
+00:01:29,200 --> 00:01:35,781
+Now let's look at Command. It ranks roads
+by how much an answer would tell us,
 
 19
-00:01:26,300 --> 00:01:30,130
-Reconnect, and it arrives.
-That bridge joins the list.
+00:01:35,781 --> 00:01:38,903
+not by how many people reported them.
 
 20
-00:01:31,500 --> 00:01:34,904
-Someone looks at it. Seen,
-but still unresolved.
+00:01:39,500 --> 00:01:42,053
+We can try both answers first.
 
 21
-00:01:36,700 --> 00:01:42,670
-This is the part I'm most proud of. SOSora
-doesn't rank roads by who's loudest.
+00:01:42,700 --> 00:01:47,200
+If this bridge is open, six
+more households have a route.
 
 22
-00:01:42,670 --> 00:01:46,524
-It ranks them by how much
-the answer would tell us.
+00:01:47,500 --> 00:01:50,904
+If it's blocked, eight
+households have no route.
 
 23
-00:01:47,100 --> 00:01:50,963
-It works through every combination
-of open and blocked roads.
+00:01:54,100 --> 00:01:57,383
+So we send a check. It comes back open,
 
 24
-00:01:50,963 --> 00:01:54,637
-If this bridge is open, six
-more households are reachable.
-
-25
-00:01:55,200 --> 00:01:59,455
-If it's blocked, eight
-households have no route at all.
-
-26
-00:02:01,800 --> 00:02:04,333
-So we check it first. It's open.
-
-27
-00:02:04,333 --> 00:02:08,529
-But nothing gets recorded
+00:01:57,383 --> 00:02:01,675
+but nothing is recorded
 until a person approves it.
 
+25
+00:02:03,100 --> 00:02:07,355
+The ranking updates right away.
+Some delayed reports arrive too.
+
+26
+00:02:08,500 --> 00:02:13,100
+One says that bridge is blocked,
+so SOSora flags the conflict.
+
+27
+00:02:13,700 --> 00:02:16,679
+The second check finds Beverly Road open.
+
 28
-00:02:10,600 --> 00:02:14,092
-Then it recalculates. Some
-late reports come in,
+00:02:18,200 --> 00:02:24,583
+Then a road crew finds Christian Creek
+blocked. On its own, that cuts nobody off.
 
 29
-00:02:14,092 --> 00:02:19,038
-and one says that same bridge is
-blocked. SOSora flags the conflict.
+00:02:25,100 --> 00:02:28,453
+But it was the backup
+for three households.
 
 30
-00:02:21,200 --> 00:02:25,288
-Next, a road crew confirms a
-different bridge is blocked.
+00:02:28,453 --> 00:02:33,522
+Now they depend on Buckeye Cove,
+so it moves from third to first.
 
 31
-00:02:25,288 --> 00:02:27,511
-By itself, that settles nobody.
+00:02:34,200 --> 00:02:37,179
+The third check finds Buckeye Cove open.
 
 32
-00:02:29,100 --> 00:02:31,336
-But it was a backup route.
+00:02:38,100 --> 00:02:40,653
+The fourth finds Bull Creek blocked.
 
 33
-00:02:31,336 --> 00:02:37,099
-So the road those families now
-depend on jumps from third to first.
+00:02:41,800 --> 00:02:44,681
+Now eighteen households
+have a known route,
 
 34
-00:02:38,100 --> 00:02:43,151
-After four checks, we've gone from
-five reachable households to eighteen.
+00:02:44,681 --> 00:02:48,233
+up from five. That doesn't
+mean they've been rescued.
 
 35
-00:02:43,151 --> 00:02:46,541
-Three have no route, and
-three are still unknown.
+00:02:48,900 --> 00:02:53,525
+At the end, you can print a
+report. It shows each decision,
 
 36
-00:02:47,700 --> 00:02:52,404
-At the end you get a report you
-can print: what you decided,
+00:02:53,525 --> 00:02:57,758
+what's still unknown, and
+which bridges need a backup.
 
 37
-00:02:52,404 --> 00:02:57,422
-what you still don't know, and
-which bridges need a backup plan.
+00:02:59,200 --> 00:03:02,604
+Our original project also
+took reports by radio.
 
 38
-00:02:58,000 --> 00:03:00,979
-Reports can come in by radio, too.
+00:03:03,300 --> 00:03:09,653
+There, AI turns speech into a report,
+and code checks it against the map.
 
 39
-00:03:02,100 --> 00:03:07,581
-In our original version, AI turns a
-voice message into a structured report,
+00:03:09,653 --> 00:03:14,613
+What you see here is a saved
+AI response, not a live one.
 
 40
-00:03:07,581 --> 00:03:13,427
-and code checks it against the map. This
-is a saved AI response, not a live one.
+00:03:15,400 --> 00:03:22,209
+So AI reads the messages, the road map does
+the math, and people make the decisions.
 
 41
-00:03:14,200 --> 00:03:20,583
-So AI reads messy language. The graph does
-the math. And people make the decisions.
+00:03:22,900 --> 00:03:28,857
+The new ranking uses no AI. It's
+calculated, so it can show its reasons.
 
 42
-00:03:21,800 --> 00:03:24,800
-Testing every combination could be slow,
+00:03:29,800 --> 00:03:35,874
+Does it help? We compared it with two simpler
+methods. When damage was concentrated,
 
 43
-00:03:24,800 --> 00:03:28,925
-so we search the map a few
-times and reuse the answers.
+00:03:35,874 --> 00:03:40,792
+they got about four households in
+sixty wrong. Ours got almost none.
 
 44
-00:03:29,600 --> 00:03:35,686
-Does it help? We compared it with checking
-in order, and at random. With concentrated
+00:03:42,100 --> 00:03:45,123
+But most of the time, it was a tie.
 
 45
-00:03:35,686 --> 00:03:41,128
-damage, they got about four households
-in sixty wrong. Ours got almost none.
+00:03:45,123 --> 00:03:49,614
+And when field checks were
+wrong, it sometimes lost.
 
 46
-00:03:41,800 --> 00:03:46,961
-Usually, though, it's a tie. And
-if the field checks are wrong,
+00:03:50,300 --> 00:03:54,659
+The same engine also runs practice
+for five other disasters.
 
 47
-00:03:46,961 --> 00:03:49,418
-it can lose. We show that too.
+00:03:54,659 --> 00:03:59,164
+It doesn't predict them. It helps
+people decide what to check.
 
 48
-00:03:50,100 --> 00:03:53,944
-The same engine runs practice
-for hurricanes, wildfires,
+00:03:59,900 --> 00:04:06,244
+SOSora can't rebuild a bridge. But it can
+help someone check the right road first,
 
 49
-00:03:53,944 --> 00:03:58,542
-and more. It doesn't predict them.
-It helps you handle not knowing.
+00:04:06,244 --> 00:04:09,184
+and be honest with the people waiting.
 
 50
-00:03:59,700 --> 00:04:06,073
-SOSora can't rebuild a bridge. But it can
-help someone ask the right question first,
-
-51
-00:04:06,073 --> 00:04:09,411
-and be honest with the
-person who's waiting.
-
-52
-00:04:10,200 --> 00:04:12,753
+00:04:10,400 --> 00:04:12,953
 Find the unknown that matters most.
 

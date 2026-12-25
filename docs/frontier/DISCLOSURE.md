@@ -26,7 +26,7 @@ SOSora was built at a hackathon on 17–18 October 2026 and prepared for the Con
 ## AI assistance
 
 - **Building:** the FRONTIER additions, including code, tests, interface text and these documents, were written with Claude Code (Anthropic), directed by the entrant. The October work also used AI coding tools; see the original documents in `docs/`.
-- **Demo video:** Claude Code recorded the screens, edited the video and drafted the voiceover script. The narration is the entrant's own. The opening news clip, the phone-in-hand clip and the Beacon photo come from the October video. The news clip is a dramatization and is labelled that way.
+- **Demo video:** Claude Code recorded the screens, edited the video and drafted the voiceover script. The narration is the entrant's own. The phone-in-hand clip and the Beacon photo come from the October video.
 - **In the product:** the FRONTIER exercise makes no AI model calls. Its rankings are calculated from the graph. The original radio desk uses an AI model to parse radio text. In the demo it replays **cached** model output and labels it so.
 - **Translation:** the Spanish text has not been reviewed by a fluent speaker as part of this work.
 
